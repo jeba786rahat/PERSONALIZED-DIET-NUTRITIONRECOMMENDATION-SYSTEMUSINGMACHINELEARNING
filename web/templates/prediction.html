@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Health Prediction - Diet & Nutrition System
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/prediction.css' %}">
+
+{% endblock %}
+
+{% block content %}
+<div class="prediction-container">
+
+  <div class="page-header">
+    <div class="header-bar"></div>
+    <div>
+      <h1>Health Prediction</h1>
+      <p>Please provide your details below. Our AI will analyze and give you personalized recommendations.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="form-section">
+      <div class="section-title">
+        <span class="icon">📋</span>
+        <h2>Personal &amp; Lifestyle Information</h2>
+      </div>
+
+      <form method="POST" action="{% url 'prediction' %}" class="grid">
+        {% csrf_token %}
+
+        <div class="field">
+          <label for="{{ form.age.id_for_label }}">👤 Age (years) <span class="req">*</span></label>
+          {{ form.age }}
+          {% if form.age.errors %}
+            <div class="error-msg">{{ form.age.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.gender.id_for_label }}">⚥ Gender <span class="req">*</span></label>
+          {{ form.gender }}
+          {% if form.gender.errors %}
+            <div class="error-msg">{{ form.gender.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.height.id_for_label }}">📏 Height (cm) <span class="req">*</span></label>
+          {{ form.height }}
+          {% if form.height.errors %}
+            <div class="error-msg">{{ form.height.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.weight.id_for_label }}">⚖️ Weight (kg) <span class="req">*</span></label>
+          {{ form.weight }}
+          {% if form.weight.errors %}
+            <div class="error-msg">{{ form.weight.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.activity_level.id_for_label }}">🏃 Activity Level <span class="req">*</span></label>
+          {{ form.activity_level }}
+          {% if form.activity_level.errors %}
+            <div class="error-msg">{{ form.activity_level.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.sleep_duration.id_for_label }}">🌙 Sleep Duration <span class="req">*</span></label>
+          {{ form.sleep_duration }}
+          {% if form.sleep_duration.errors %}
+            <div class="error-msg">{{ form.sleep_duration.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.exercise_frequency.id_for_label }}">🏋️ Exercise Frequency <span class="req">*</span></label>
+          {{ form.exercise_frequency }}
+          {% if form.exercise_frequency.errors %}
+            <div class="error-msg">{{ form.exercise_frequency.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.daily_steps.id_for_label }}">👟 Daily Steps <span class="req">*</span></label>
+          {{ form.daily_steps }}
+          {% if form.daily_steps.errors %}
+            <div class="error-msg">{{ form.daily_steps.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.medical_condition.id_for_label }}">🩹 Medical Condition</label>
+          {{ form.medical_condition }}
+          {% if form.medical_condition.errors %}
+            <div class="error-msg">{{ form.medical_condition.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.food_allergies.id_for_label }}">⚠️ Food Allergies</label>
+          {{ form.food_allergies }}
+          {% if form.food_allergies.errors %}
+            <div class="error-msg">{{ form.food_allergies.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.goal.id_for_label }}">🎯 Goal <span class="req">*</span></label>
+          {{ form.goal }}
+          {% if form.goal.errors %}
+            <div class="error-msg">{{ form.goal.errors|first }}</div>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="{{ form.food_preferences.id_for_label }}">🍴 Food Preferences <span class="req">*</span></label>
+          {{ form.food_preferences }}
+          {% if form.food_preferences.errors %}
+            <div class="error-msg">{{ form.food_preferences.errors|first }}</div>
+          {% endif %}
+        </div>
+
+       
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">🔍 Predict My Health</button>
+          <button type="reset" class="btn btn-secondary">🔄 Reset</button>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="prediction-image" style="width: 380px; flex-shrink: 0; border-radius: 14px; overflow: hidden;">
+      <img src="{% static 'img/prediction.png' %}"
+        alt="Diet & Nutrition illustration"
+        style="width: 100%; height: 100%; object-fit: cover; display: block;"
+        loading="lazy">
+    </div>
+  </div>
+
+</div>
+{% endblock %}

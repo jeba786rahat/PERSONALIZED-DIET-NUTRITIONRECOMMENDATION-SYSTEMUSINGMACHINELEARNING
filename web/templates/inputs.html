@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Submitted Inputs Details | Diet & Nutrition System
+{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/inputs.css' %}">
+{% endblock %}
+{% block content %}
+
+
+<div class="inputs-container">
+  <div class="inputs-card">
+    <div class="inputs-header">
+      <div>
+        <h1>📋 Submitted Inputs</h1>
+        <p>Details for prediction record submitted on <span class="local-datetime" data-datetime="{{ data.created_at|date:'c' }}"></span></p>
+      </div>
+    </div>
+    
+    <div class="inputs-grid">
+      
+      
+      <div class="input-item">
+        <div class="input-icon">📅</div>
+        <div class="input-info">
+          <span class="input-label">Age</span>
+          <span class="input-val">{{ data.age }} Years</span>
+        </div>
+      </div>
+      
+      <div class="input-item">
+        <div class="input-icon">🚻</div>
+        <div class="input-info">
+          <span class="input-label">Gender</span>
+          <span class="input-val">{{ data.gender }}</span>
+        </div>
+      </div>
+      
+      <div class="input-item">
+        <div class="input-icon">✏️</div>
+        <div class="input-info">
+          <span class="input-label">Height</span>
+          <span class="input-val">{{ data.height }} cm</span>
+        </div>
+      </div>
+      
+      <div class="input-item">
+        <div class="input-icon">⚖️</div>
+        <div class="input-info">
+          <span class="input-label">Weight</span>
+          <span class="input-val">{{ data.weight }} kg</span>
+        </div>
+      </div>
+      
+      <div class="input-item">
+        <div class="input-icon">🏃</div>
+        <div class="input-info">
+          <span class="input-label">Activity Level</span>
+          <span class="input-val">{{ data.activity_level }}</span>
+        </div>
+      </div>
+      
+      <div class="input-item">
+        <div class="input-icon">🌙</div>
+        <div class="input-info">
+          <span class="input-label">Sleep Duration</span>
+          <span class="input-val">{{ data.sleep_duration }}</span>
+        </div>
+      </div>
+
+      <div class="input-item">
+        <div class="input-icon">🏋️</div>
+        <div class="input-info">
+          <span class="input-label">Exercise Frequency</span>
+          <span class="input-val">{{ data.exercise_frequency }}</span>
+        </div>
+      </div>
+
+      <div class="input-item">
+        <div class="input-icon">👟</div>
+        <div class="input-info">
+          <span class="input-label">Daily Steps</span>
+          <span class="input-val">{{ data.daily_steps }}</span>
+        </div>
+      </div>
+
+      <div class="input-item">
+        <div class="input-icon">🩺</div>
+        <div class="input-info">
+          <span class="input-label">Medical Condition</span>
+          <span class="input-val">{{ data.medical_condition }}</span>
+        </div>
+      </div>
+
+      <div class="input-item">
+        <div class="input-icon">🎯</div>
+        <div class="input-info">
+          <span class="input-label">Goal</span>
+          <span class="input-val">{{ data.goal }}</span>
+        </div>
+      </div>
+      
+      <div class="input-item">
+        <div class="input-icon">🍴</div>
+        <div class="input-info">
+          <span class="input-label">Food preferences</span>
+          <span class="input-val">{{ data.food_preferences }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="action-buttons">
+      <a href="{% url 'history' %}" class="btn btn-back">⬅️ Back to History</a>
+      <a href="{% url 'result' data.pk %}" class="btn btn-view"> View Diet Plan →</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
